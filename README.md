@@ -1,23 +1,38 @@
 # 🚚 Smart Logistics Management & Analytics Platform
 
-A full-stack analytics application built with **Python**, **MySQL**, and **Streamlit** that consolidates logistics data and provides real-time operational insights.
+A full-stack logistics analytics application built using **Python**, **MySQL**, and **Streamlit** that provides real-time shipment tracking, operational KPIs, courier performance analysis, and warehouse insights.
 
 ---
 
-## 📁 Project Structure
+# 📌 Features
 
-```
+- Real-time shipment monitoring
+- KPI dashboards and analytics
+- Courier performance tracking
+- Route and delivery analysis
+- Cost analytics and reporting
+- Warehouse traffic insights
+- Shipment search and filtering
+- Cancellation trend analysis
+- Interactive Streamlit dashboards
+- MySQL database integration
+
+---
+
+# 📁 Project Structure
+
+```bash
 smart_logistics/
 │
-├── app.py                        # Streamlit entry point
-├── db.py                         # MySQL connection utility
-├── load_data.py                  # CSV → MySQL loader
+├── app.py
+├── db.py
+├── load_data.py
 ├── requirements.txt
 │
 ├── data_generation/
-│   └── generate_data.py          # Generates 6 CSV datasets (70,000+ records)
+│   └── generate_data.py
 │
-├── data/                         # CSV files (auto-created by generate_data.py)
+├── data/
 │   ├── courier_staff.csv
 │   ├── routes.csv
 │   ├── warehouses.csv
@@ -26,143 +41,188 @@ smart_logistics/
 │   └── costs.csv
 │
 ├── sql/
-│   └── schema.sql                # MySQL table definitions
+│   └── schema.sql
 │
 └── pages/
-    ├── overview.py               # Home dashboard
-    ├── shipment_search.py        # Search & filter shipments
-    ├── kpi_dashboard.py          # Operational KPIs
-    ├── delivery_performance.py   # Route & delivery analytics
-    ├── courier_performance.py    # Courier metrics
-    ├── cost_analytics.py         # Cost breakdowns
-    ├── cancellation_analysis.py  # Cancellation patterns
-    └── warehouse_insights.py     # Warehouse capacity & traffic
+    ├── overview.py
+    ├── shipment_search.py
+    ├── kpi_dashboard.py
+    ├── delivery_performance.py
+    ├── courier_performance.py
+    ├── cost_analytics.py
+    ├── cancellation_analysis.py
+    └── warehouse_insights.py
 ```
 
 ---
 
-## ⚙️ Prerequisites
+# ⚙️ Technologies Used
 
-| Tool | Version |
-|------|---------|
-| Python | 3.10+ |
-| MySQL | 8.0+ |
-| VS Code | Latest |
+| Technology | Purpose |
+|------------|---------|
+| Python | Backend scripting |
+| Streamlit | Dashboard UI |
+| MySQL | Database |
+| Pandas | Data processing |
+| NumPy | Numerical operations |
+| Plotly | Interactive charts |
+| Faker | Sample data generation |
 
 ---
 
-## 🚀 Setup Steps (VS Code)
+# 🚀 Installation & Setup
 
-### Step 1 – Clone / open the project
-Open VS Code, then open this `smart_logistics/` folder.
+## 1️⃣ Clone the Repository
 
-### Step 2 – Create a virtual environment
-Open the VS Code terminal (`Ctrl + `` ` ``):
+```bash
+git clone https://github.com/your-username/Smart-Logistics.git
+cd Smart-Logistics
+```
+
+---
+
+## 2️⃣ Create Virtual Environment
 
 ```bash
 python -m venv venv
+```
 
-# Windows
+### Activate Virtual Environment
+
+#### Windows
+
+```bash
 venv\Scripts\activate
+```
 
-# Mac / Linux
+#### Linux / Mac
+
+```bash
 source venv/bin/activate
 ```
 
-### Step 3 – Install dependencies
+---
+
+## 3️⃣ Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4 – Configure MySQL credentials
+---
 
-Edit **two files** and set your MySQL password:
+## 4️⃣ Configure MySQL
 
-1. `db.py` → `"password": "your_password"`
-2. `load_data.py` → `"password": "your_password"`
+Update MySQL credentials in:
 
-### Step 5 – Create the database & tables
+- `db.py`
+- `load_data.py`
 
-Open MySQL Workbench (or terminal) and run:
+Example:
 
-```sql
-SOURCE sql/schema.sql;
+```python
+password = "your_mysql_password"
 ```
 
-Or via terminal:
+---
+
+## 5️⃣ Create Database Tables
+
+Run:
 
 ```bash
 mysql -u root -p < sql/schema.sql
 ```
 
-### Step 6 – Generate sample data (70,000 shipments)
+---
+
+## 6️⃣ Generate Sample Data
 
 ```bash
 python data_generation/generate_data.py
 ```
 
-This creates 6 CSV files inside the `data/` folder.
+This generates CSV datasets inside the `data/` folder.
 
-### Step 7 – Load data into MySQL
+---
+
+## 7️⃣ Load Data into MySQL
 
 ```bash
 python load_data.py
 ```
 
-You should see each table load with progress messages.
+---
 
-### Step 8 – Launch the Streamlit app
+## 8️⃣ Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-The app opens automatically at **http://localhost:8501**
+Application URL:
+
+```text
+http://localhost:8501
+```
 
 ---
 
-## 🗂️ Dashboard Pages
+# 📊 Dashboard Modules
 
-| Page | Description |
-|------|-------------|
-| 🏠 Overview | Live shipment count, status breakdown, recent shipments |
-| 🔎 Shipment Search | Filter by ID, status, city, courier, date range |
-| 📊 KPI Dashboard | Core metrics + monthly & weekly trends |
-| 📈 Delivery Performance | Route delays, on-time %, delivery vs distance |
-| 👤 Courier Performance | Shipments handled, on-time %, rating by vehicle |
-| 💰 Cost Analytics | Fuel/labor/misc breakdown, cost per route, cost vs weight |
-| ❌ Cancellation Analysis | Rates by origin, courier, destination, month |
-| 🏭 Warehouse Insights | Capacity by city/state, traffic heatmap |
-
----
-
-## 🛠️ Troubleshooting
-
-| Problem | Fix |
-|---------|-----|
-| `mysql.connector.errors.InterfaceError` | Check MySQL is running; verify credentials in `db.py` |
-| `ModuleNotFoundError: streamlit` | Activate venv, run `pip install -r requirements.txt` |
-| Blank charts | Ensure `load_data.py` completed without errors |
-| Slow queries | Add indexes — `schema.sql` already includes them |
+| Module | Description |
+|--------|-------------|
+| Overview Dashboard | Shipment summaries and status metrics |
+| Shipment Search | Search and filter shipment records |
+| KPI Dashboard | Business KPIs and trend analytics |
+| Delivery Performance | Route and delay analysis |
+| Courier Performance | Courier efficiency metrics |
+| Cost Analytics | Cost breakdown and comparisons |
+| Cancellation Analysis | Cancellation patterns and insights |
+| Warehouse Insights | Warehouse utilization and traffic |
 
 ---
 
-## 🧠 Skills Demonstrated
+# 🧠 Skills Demonstrated
 
-- **Python scripting** – data generation, CSV parsing, DB loading
-- **MySQL** – normalized schema, FK constraints, indexes, complex JOINs & aggregations
-- **Streamlit** – multi-page app, interactive filters, charts, KPIs
-- **Data Analysis** – route performance, courier benchmarking, cost transparency
+- Python programming
+- Data analytics
+- SQL and database design
+- Streamlit dashboard development
+- ETL and CSV data loading
+- Data visualization
+- Business KPI reporting
 
 ---
 
-## 📌 Submission Checklist
+# 🛠️ Troubleshooting
 
-- [ ] All 6 CSV files generated
-- [ ] MySQL schema created & data loaded
-- [ ] Streamlit app runs without errors
-- [ ] All 8 dashboard pages working
-- [ ] Code pushed to GitHub
-- [ ] README included
-- [ ] Live evaluation session booked
+| Problem | Solution |
+|---------|----------|
+| MySQL connection error | Verify MySQL service and credentials |
+| Streamlit not found | Activate virtual environment |
+| Blank dashboard charts | Ensure data is loaded correctly |
+| ModuleNotFoundError | Install dependencies again |
+
+---
+
+# 📌 Future Improvements
+
+- Authentication system
+- Live API integration
+- Real-time tracking updates
+- Docker deployment
+- Machine learning delivery prediction
+- Role-based access control
+
+---
+
+# 👨‍💻 Author
+
+**Lakshana Murugesan**
+
+---
+
+# ⭐ GitHub
+
+If you like this project, give it a ⭐ on GitHub.
